@@ -16,6 +16,8 @@ const LiveMap = lazy(() => import('../pages/LiveMap.jsx'));
 const Livestock = lazy(() => import('../pages/Livestock.jsx'));
 const ModulePlaceholder = lazy(() => import('../pages/ModulePlaceholder.jsx'));
 
+const CCTV = lazy(() => import('../cctv/CCTV.jsx'));
+
 function AppRoutes() {
   return (
     <BrowserRouter>
@@ -27,6 +29,7 @@ function AppRoutes() {
               <Route element={<MainLayout/>}>
                 <Route path="livestock" element={<Livestock />} />
                 <Route path="analytics" element={<Analytics />} />
+                <Route path="authority/cctv" element={<CCTV view="registry"/>}/>
                 <Route path="authority" element={<AuthorityDashboard/>}/>
               </Route>
             </Route>
@@ -37,6 +40,8 @@ function AppRoutes() {
             <Route path="simulation" element={<Simulation />} />
             <Route path="map" element={<LiveMap />} />
             <Route path="incidents" element={<Incidents />} />
+            <Route path="journey" element={<CCTV view="journey"/>}/>
+            <Route path="cctv-demo" element={<CCTV/>}/>
             <Route path="driver-mode" element={<DriverMode />} />
 
 

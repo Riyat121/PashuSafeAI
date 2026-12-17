@@ -74,7 +74,7 @@ export default function AuthorityDashboard() {
   const pages = Math.max(1,Math.ceil((data?.total||0)/10));
   return <div className="authority space-y-5">
     <header className="flex flex-wrap items-center justify-between gap-3">
-      <div><h2 className="text-2xl font-bold tracking-tight">Incident response</h2>
+      <div><h2 className="text-2xl font-bold tracking-tight">Incident response</h2><a className="text-indigo-700 font-semibold" href="/authority/cctv">CCTV Monitoring →</a>
         <p className="mt-1 text-sm text-slate-500">{officer.name} · {officer.designation} · {officer.department} · {officer.jurisdiction}</p></div>
       <div className="flex gap-2"><Button variant="secondary" aria-label="Refresh" onClick={refresh}><RefreshCw size={16}/></Button>
         <Button variant="secondary" onClick={()=>dispatch(logout())}><LogOut size={16}/> Sign out</Button></div>

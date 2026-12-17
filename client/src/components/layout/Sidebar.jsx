@@ -1,5 +1,5 @@
 import {
-  Activity, Radio, ShieldCheck,
+  Cctv, Navigation, Activity, Radio, ShieldCheck,
   AlertTriangle,
   BarChart3,
   ChevronLeft,
@@ -16,9 +16,11 @@ const navigation = [
   { label: 'AI Detection', to: '/detection', icon: ScanLine },
   { label: 'Live Hazard Map', to: '/map', icon: Activity },
   { label: 'Incident Management', to: '/incidents', icon: ClipboardList },
+  { label: 'Receive Warnings', to:'/journey', icon: Navigation },
+  { label: 'CCTV Monitoring', to:'/authority/cctv', icon:Cctv },
   { label: 'Driver Mode', to: '/driver-mode', icon: Truck },
   { label: 'Live Simulation', to: '/simulation', icon: Radio },
-  { label: 'Authority Portal', to: '/authority', icon: ShieldCheck },
+  { label: 'Authority Portal', to: '/authority', end:true, icon: ShieldCheck },
   { label: 'Hotspot Analytics', to: '/analytics', icon: BarChart3 },
   { label: 'Livestock Registry', to: '/livestock', icon: PawPrint },
 ];

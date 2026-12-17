@@ -56,6 +56,7 @@ function Dashboard() {
             AI inference · {inference ? (inference.ok ? 'Last request succeeded' : 'Last request failed') + ' at ' + inference.time.toLocaleTimeString() : 'No result in this session'}
           </p>
         </div>
+        <Link to="/journey" className="rounded-lg bg-slate-900 px-4 py-3 text-center text-sm font-semibold text-white">Start GPS journey</Link>
         <Button as={Link} to="/detection" className="w-full sm:w-auto">
           <ScanLine size={16} aria-hidden="true" />
           Detect Animal

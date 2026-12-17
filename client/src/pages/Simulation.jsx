@@ -184,6 +184,7 @@ export default function Simulation() {
   const memory = useRef(new Set());
   return <div className="simulation">
     {sim.error && !sim.state && <p role="alert" className="mb-2 rounded-md bg-orange-50 p-3 text-orange-900">{sim.error}</p>}
+    {!sim.member && <a href="/cctv-demo" className="block rounded-xl bg-indigo-700 p-4 text-center font-semibold text-white">CCTV simulation · One Camera. Every Approaching Vehicle. →</a>}
     {!sim.member ? <Lobby {...sim}/> : sim.state ? <Session {...sim} voice={voice} memory={memory}/> :
       <div className="sim-lobby">Restoring session {sim.member.code}… <button onClick={sim.leave}>Leave</button></div>}
   </div>;

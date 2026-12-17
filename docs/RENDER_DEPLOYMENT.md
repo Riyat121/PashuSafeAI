@@ -104,3 +104,7 @@ Find the last line beginning with `[startup] failed`. Share only its stage and c
 | dependency_load_failed or initialization_failed | Use the stage to check server runtime dependencies, app imports, evidence scheduling in development, HTTP creation or Socket.IO setup. Check build results and Node version. |
 | port_in_use, port_permission_denied or http_bind_failed | Check listener collisions, privileges and platform port injection. |
 | No startup line or exit after ready | Check build and start commands, Node bootstrap, platform termination, memory, health checks and runtime errors. Failures before Node loads the entry point and hard process kills cannot be classified by the application. |
+
+## Module 14 · CCTV monitoring
+
+Open /cctv-demo for isolated recorded YOLO inference and synchronized driver and authority views. /journey is the GPS-only receiver. Officers manage cameras at /authority/cctv. Live sources use existing incident review. Recordings use bounded in-memory rooms. No additional hosted service is required. Keep CCTV_PUBLIC_PROVISIONAL disabled for public deployments. Browser monitoring requires an active tab. See the [configuration, testing and demonstration guide](CCTV_GUIDE.md).

@@ -386,3 +386,9 @@ Limitations include synthetic input, simulated travel and historical examples, b
 Screenshots use the fictional fixtures and test services at different stages. Room codes and selected identity fields are masked. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The sample frames and overlays adapt the [Fleckvieh photo by Kim Hansen (Slaunger)](https://commons.wikimedia.org/wiki/File:Cow_(Fleckvieh_breed)_Oeschinensee_Slaunger_2009-07-07.jpg) under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Preserve credits and share-alike terms for the adapted imagery.
 
 The tile recovery captures use the standalone fictional map without API or Socket.IO connectivity. At 375 px, close the incident drawer to reach Retry. With the tile host restored, nine street tiles loaded and scenario markers remained visible.
+
+## Module 14 · CCTV monitoring
+
+Open /cctv-demo for isolated recorded YOLO inference and synchronized driver and authority views. /journey is the GPS-only receiver. Officers manage cameras at /authority/cctv. Live sources use existing incident review. Recordings use bounded in-memory rooms. No additional hosted service is required. Keep CCTV_PUBLIC_PROVISIONAL disabled for public deployments. Browser monitoring requires an active tab. See the [configuration, testing and demonstration guide](docs/CCTV_GUIDE.md).
+
+Local Module 14 verification passed 119 tests, the production build, three-screen and combined browser rehearsals, isolated officer verification, injected HTTP 503 recovery and GPS denial/staleness checks. See docs/CCTV_GUIDE.md for measurements, screenshots and hardware limitations.

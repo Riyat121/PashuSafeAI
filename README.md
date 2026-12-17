@@ -1023,3 +1023,7 @@ if ((Get-FileHash -LiteralPath $model -Algorithm SHA256).Hash -ne '9b09cc8bf347f
 See the [AI setup and licensed test sample instructions](ai-service/README.md).
 Use the separate client, server and ai-service `.env.example` templates.
 Keep local values private. All VITE_ variables are visible in the browser.
+
+## Module 14 · CCTV monitoring
+
+Open /cctv-demo for isolated recorded YOLO inference and synchronized driver and authority views. /journey is the GPS-only receiver. Officers manage cameras at /authority/cctv. Live sources use existing incident review. Recordings use bounded in-memory rooms. No additional hosted service is required. Keep CCTV_PUBLIC_PROVISIONAL disabled for public deployments. Browser monitoring requires an active tab. See the [configuration, testing and demonstration guide](docs/CCTV_GUIDE.md).

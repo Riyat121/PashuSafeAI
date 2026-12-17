@@ -1,3 +1,4 @@
+import cctvRoutes from './routes/cctv.routes.js';
 import { protectPublicRoutes } from './middleware/deployment.js';
 import { fileURLToPath } from 'node:url';
 import livestockRoutes from './routes/livestock.routes.js';
@@ -26,6 +27,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.use(cookieParser());
+app.use('/api/v1/cctv', cctvRoutes);
 app.use('/api/v1/livestock',livestockRoutes);
 app.use('/api/v1/analytics',analyticsRoutes);
 app.use('/api/v1/auth', authRoutes);

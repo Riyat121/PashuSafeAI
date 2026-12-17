@@ -383,7 +383,7 @@ function DriverMode() {
   return (
     <div ref={feedPanelRef} className="driver-view -mx-4 -my-6 min-h-[calc(100vh-72px)] bg-[#0b1220] px-4 py-5 text-slate-100 sm:-mx-7 sm:-my-8 sm:px-7 sm:py-7">
       <div className="mx-auto max-w-[1500px] space-y-5">
-        <p className="text-xs text-slate-300">Stationary preview · Camera access is opt-in. No microphone is requested.</p>
+        <p className="text-xs text-slate-300"><a className="font-semibold text-amber-300" href="/journey">Receive warnings without camera →</a> · Stationary preview · Camera access is opt-in. No microphone is requested.</p>
 
         <div className="flex items-start gap-3 rounded-md border border-red-500/35 bg-red-950/35 px-4 py-3.5">
           <AlertTriangle size={17} className="mt-0.5 shrink-0 text-red-300" />
