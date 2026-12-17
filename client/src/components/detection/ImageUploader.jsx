@@ -2,7 +2,8 @@ import { useRef, useState } from 'react';
 import { FileImage, ImagePlus, RefreshCw, Trash2, UploadCloud } from 'lucide-react';
 import Button from '../common/Button.jsx';
 
-const MAX_FILE_BYTES = 10 * 1024 * 1024;
+const MAX_MB = import.meta.env.PROD ? 4 : 10;
+const MAX_FILE_BYTES = MAX_MB * 1024 * 1024;
 
 function ImageUploader({ file, previewUrl, onSelect, onRemove, disabled = false }) {
   const inputRef = useRef(null);
@@ -15,7 +16,7 @@ function ImageUploader({ file, previewUrl, onSelect, onRemove, disabled = false 
       return;
     }
     if (nextFile.size > MAX_FILE_BYTES) {
-      onSelect(null, 'The image must be 10 MB or smaller.');
+      onSelect(null, 'The image must be ' + MAX_MB + ' MB or smaller.');
       return;
     }
     onSelect(nextFile);
@@ -34,7 +35,7 @@ function ImageUploader({ file, previewUrl, onSelect, onRemove, disabled = false 
           <h2 className="text-sm font-semibold text-slate-900">Image evidence</h2>
           <p className="mt-1 text-xs text-slate-500">Upload a clear roadside image for analysis.</p>
         </div>
-        <span className="rounded bg-slate-100 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-600">JPG / PNG · 10 MB max</span>
+        <span className="rounded bg-slate-100 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-600">JPG / PNG · {MAX_MB} MB max{import.meta.env.PROD && " · up to 2.1 MP, 2560 px per side"}</span>
       </div>
 
       {previewUrl ? (

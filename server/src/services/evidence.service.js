@@ -12,7 +12,7 @@ const filename = id => join(directory(),id+'.jpg');
 const approved = () => (process.env.EVIDENCE_ALLOWED_SHA256 || '').toLowerCase().split(',').map(x=>x.trim());
 export function policy() {
   const hours=setting('EVIDENCE_HOURS',24);
-  return {enabled:process.env.EVIDENCE_ENABLED==='true' && hours<=168 &&
+  return {enabled:process.env.NODE_ENV !== 'production' && process.env.EVIDENCE_ENABLED==='true' && hours<=168 &&
     approved().some(x=>/^[a-f0-9]{64}$/.test(x)),hours};
 }
 

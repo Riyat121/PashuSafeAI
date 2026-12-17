@@ -1,3 +1,5 @@
+import { protectPublicRoutes } from './middleware/deployment.js';
+import { fileURLToPath } from 'node:url';
 import livestockRoutes from './routes/livestock.routes.js';
 import analyticsRoutes from './routes/analytics.routes.js';
 import cookieParser from 'cookie-parser';
@@ -9,6 +11,8 @@ import incidentRoutes from './routes/incident.routes.js';
 import { errorHandler, notFoundHandler } from './middleware/error.middleware.js';
 
 const app = express();
+const production = process.env.NODE_ENV === 'production';
+if (production) protectPublicRoutes(app);
 
 // Only allow the configured frontend origin to make cross-origin requests.
 app.use(
@@ -27,6 +31,16 @@ app.use('/api/v1/analytics',analyticsRoutes);
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/health', healthRoutes);
 app.use('/api/v1/incidents', incidentRoutes);
+
+if (production) {
+  const dist = fileURLToPath(new URL('../../client/dist/', import.meta.url));
+  app.use(['/api', '/socket.io'], notFoundHandler);
+  app.use(express.static(dist, { index:false, redirect:false }));
+  app.get(/.*/, (req,res,next) => {
+    if (!req.accepts('html') || req.path.startsWith('/assets/') || /\.[^/]+$/.test(req.path)) return next();
+    res.set('Cache-Control','no-cache').sendFile('index.html', { root:dist });
+  });
+}
 
 // Keep the 404 handler after all routes and the error handler last.
 app.use(notFoundHandler);

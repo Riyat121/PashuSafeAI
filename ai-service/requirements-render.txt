@@ -1,0 +1,13 @@
+# Install the CPU wheels from the official PyTorch index first.
+torch==2.14.0+cpu
+torchvision==0.29.0+cpu
+ultralytics-opencv-headless==8.4.244
+fastapi>=0.115,<1
+uvicorn>=0.34,<1
+numpy>=1.26,<2.3
+Pillow>=10,<14
+python-multipart>=0.0.22,<1
+pydantic>=2.7,<3
+python-dotenv>=1,<2
+filelock>=4.3.0
+setuptools>=84.1.0

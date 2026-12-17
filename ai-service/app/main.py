@@ -8,6 +8,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 from app.config import settings
+from app.inference_gate import InferenceGate, service_secret
 from app.routes.detection import router
 from app.services.detector import AnimalDetector, ModelLoadError
 
@@ -40,7 +41,15 @@ app = FastAPI(
     version="1.0.0",
     lifespan=lifespan,
 )
+app.add_middleware(InferenceGate, secret=service_secret(), max_bytes=settings.max_file_size_mb * 1024**2)
 app.include_router(router)
+
+
+@app.get("/ready")
+async def ready(request: Request):
+    if getattr(request.app.state, "detector", None) is None:
+        raise HTTPException(status_code=503, detail="Model unavailable.")
+    return {"ready": True}
 
 
 @app.exception_handler(HTTPException)
@@ -57,7 +66,7 @@ async def handle_request_validation_error(
     _request: Request,
     error: RequestValidationError,
 ) -> JSONResponse:
-    logger.info("Request validation failed: %s", error.errors())
+    logger.info("Request validation failed")
     return JSONResponse(
         status_code=422,
         content={"success": False, "message": "Request validation failed."},

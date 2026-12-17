@@ -1,7 +1,7 @@
 import ApiError from '../utils/ApiError.js';
 
 const notFoundHandler = (req, _res, next) => {
-  next(new ApiError(404, `Route not found: ${req.method} ${req.originalUrl}`));
+  next(new ApiError(404, `Route not found: ${req.method} ${req.path}`));
 };
 
 const errorHandler = (error, _req, res, _next) => {

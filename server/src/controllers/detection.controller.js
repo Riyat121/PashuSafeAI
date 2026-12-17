@@ -1,3 +1,4 @@
+import { publicIncident } from '../middleware/deployment.js';
 import { retain } from '../services/evidence.service.js';
 import { hash } from '../services/dedup.service.js';
 import ApiError from '../utils/ApiError.js';
@@ -41,7 +42,7 @@ const detectAndCreateIncidents = asyncHandler(async (req, res) => {
         animalCount: detection.animalCount,
         animalCountsByType: detection.animalCountsByType,
         detections: detection.detections,
-        incidents,
+        incidents: incidents.map(publicIncident),
         processingTimeMs: detection.processingTimeMs,
         imageWidth: detection.imageWidth,
         imageHeight: detection.imageHeight,

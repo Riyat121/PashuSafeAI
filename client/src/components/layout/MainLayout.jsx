@@ -55,6 +55,10 @@ function MainLayout() {
           onToggleCollapse={() => setCollapsed((value) => !value)}
         />
         <main className="mx-auto w-full max-w-[1600px] px-4 py-6 sm:px-7 sm:py-8">
+          {import.meta.env.PROD && <p className="mb-8 rounded border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-950">
+            Public demo · Fictional data and test locations only. No personal information or identifiable images.
+            Public incident positions are approximate. Never rely on this prototype for driving.
+          </p>}
           <Outlet context={health} />
         </main>
       </div>

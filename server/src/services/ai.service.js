@@ -161,7 +161,7 @@ const createImageForm = (file) => {
   }
 
   const form = new FormData();
-  const filename = path.basename(file.originalname || 'upload');
+  const filename = process.env.NODE_ENV === 'production' ? 'upload' : path.basename(file.originalname || 'upload');
   form.append('file', file.buffer, {
     filename: filename || 'upload',
     contentType: file.mimetype,
@@ -178,7 +178,12 @@ const detectAnimals = async (file) => {
       `${getAiServiceUrl()}/api/v1/detect`,
       form,
       {
-        headers: form.getHeaders(),
+        headers: {
+          ...form.getHeaders(),
+          'Content-Length': form.getLengthSync(),
+          ...(process.env.AI_SERVICE_SECRET ? { 'X-AI-Secret':process.env.AI_SERVICE_SECRET } : {}),
+        },
+        maxRedirects: 0,
         timeout: getRequestTimeout(),
         maxBodyLength: MAX_UPSTREAM_IMAGE_BYTES,
         maxContentLength: MAX_UPSTREAM_IMAGE_BYTES,
@@ -203,7 +208,12 @@ const getAnnotatedImage = async (file) => {
       `${getAiServiceUrl()}/api/v1/detect/annotated`,
       form,
       {
-        headers: form.getHeaders(),
+        headers: {
+          ...form.getHeaders(),
+          'Content-Length': form.getLengthSync(),
+          ...(process.env.AI_SERVICE_SECRET ? { 'X-AI-Secret':process.env.AI_SERVICE_SECRET } : {}),
+        },
+        maxRedirects: 0,
         timeout: getRequestTimeout(),
         maxBodyLength: MAX_UPSTREAM_IMAGE_BYTES,
         maxContentLength: MAX_UPSTREAM_IMAGE_BYTES,

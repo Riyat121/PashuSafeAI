@@ -1,0 +1,64 @@
+services:
+  - type: web
+    name: pashusafe-web
+    runtime: node
+    plan: free
+    autoDeployTrigger: "off"
+    buildCommand: npm ci --prefix client --include=dev && npm run build --prefix client && npm ci --prefix server --omit=dev
+    startCommand: npm start --prefix server
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: AI_SERVICE_URL
+        sync: false
+      - key: AI_SERVICE_SECRET
+        sync: false
+      - key: EVIDENCE_ENABLED
+        value: "false"
+      - key: AI_REQUEST_TIMEOUT
+        value: "30000"
+      - key: DEMO_TEAMS
+        value: Demo Patrol,Demo Rescue
+  - type: web
+    name: pashusafe-ai
+    runtime: python
+    plan: free
+    rootDir: ai-service
+    autoDeployTrigger: "off"
+    buildCommand: bash render-build.sh
+    startCommand: python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1 --no-access-log
+    healthCheckPath: /ready
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.12"
+      - key: APP_ENV
+        value: production
+      - key: AI_SERVICE_SECRET
+        sync: false
+      - key: DEVICE
+        value: cpu
+      - key: YOLO_OFFLINE
+        value: "true"
+      - key: YOLO_AUTOINSTALL
+        value: "false"
+      - key: MAX_FILE_SIZE_MB
+        value: "4"
+      - key: MAX_IMAGE_DIMENSION
+        value: "2560"
+      - key: MAX_IMAGE_PIXELS
+        value: "2100000"
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: MKL_NUM_THREADS
+        value: "1"
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      - key: MALLOC_ARENA_MAX
+        value: "2"
