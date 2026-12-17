@@ -1,21 +1,7 @@
 import { rateLimit } from 'express-rate-limit';
 import { checkOrigin } from './auth.middleware.js';
 
-export function validateDeployment(env) {
-  if (env.NODE_ENV !== 'production') return;
-  for (const name of ['CLIENT_URL', 'AI_SERVICE_URL']) {
-    const value = env[name];
-    const local = !env.RENDER && /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(value);
-    if (!value || (!local && !value.startsWith('https://')) || new URL(value).origin !== value)
-      throw new Error('Invalid service origin');
-  }
-  if (!/^[!-~]{32,}$/.test(env.AI_SERVICE_SECRET || '') ||
-      Buffer.byteLength(env.JWT_SECRET || '') < 32 || env.AI_SERVICE_SECRET === env.JWT_SECRET)
-    throw new Error('Missing or invalid service secrets');
-  if (env.EVIDENCE_ENABLED === 'true') throw new Error('Disable evidence in production');
-  if (env.RENDER && !/^mongodb\+srv:\/\/[^/?#]+\/pashusafe_test_demo(?:\?[^#]*)?$/.test(env.MONGO_URI || ''))
-    throw new Error('Expected the isolated Atlas demonstration database');
-}
+export { validateDeployment } from '../config/startup.js';
 
 const limit = count => rateLimit({
   windowMs: 60000, limit: count, standardHeaders: 'draft-7', legacyHeaders: false,

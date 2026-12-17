@@ -8,7 +8,7 @@ test('hosted demo rejects insecure origins, missing secrets, evidence and unrela
     NODE_ENV:'production', RENDER:'true', CLIENT_URL:'https://demo.example',
     AI_SERVICE_URL:'https://ai.example', JWT_SECRET:randomBytes(32).toString('hex'),
     AI_SERVICE_SECRET:randomBytes(32).toString('hex'),
-    MONGO_URI:'mongodb+srv://db.example/pashusafe_test_demo',
+    MONGO_URI:'mongodb+srv://db.example/pashusafe_demo',
   };
   validateDeployment(env);
   for (const change of [{ AI_SERVICE_URL:'http://ai.example' }, { CLIENT_URL:'*' },

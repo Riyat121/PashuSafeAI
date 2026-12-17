@@ -6,7 +6,7 @@ This runbook is for a supervised, fictional demonstration. No hosted resources w
 
 [render.yaml](../render.yaml) declares two free web services with automatic deployments switched off. The browser uses a single HTTPS origin for React, /api/v1 and /socket.io. Express sends multipart images over HTTPS to a separate FastAPI service. Only Express needs database access. Each process runs as one instance. Room state, transient detection references, rate counters and simulation workspaces disappear on restart. Stored incident and officer decisions remain in Atlas.
 
-Use one Atlas **Free M0** cluster in a separate project. The dedicated demo database is named `pashusafe_test_demo`. Do not choose an Atlas Dedicated or Flex plan. No paid database, disk, worker, private service, cache or scheduled job is configured.
+Use one Atlas **Free M0** cluster in a separate project. The dedicated demo database is named `pashusafe_demo`. Do not choose an Atlas Dedicated or Flex plan. No paid database, disk, worker, private service, cache or scheduled job is configured.
 
 [Render Free limits](https://render.com/docs/free) include 750 shared instance hours per workspace per calendar month. Two continuously running services consume that in 375 hours. Free services may sleep after 15 minutes without inbound activity. Open both health URLs before presenting. A cold start can exceed the inference timeout. Do not run keep-alive bots. Check outbound bandwidth and build-minute usage separately. For a strict zero-cost demonstration use free workspaces without paid upgrades or billing details and suspend both services afterwards. A billing-enabled workspace can incur overage charges. Quota exhaustion can suspend services.
 
@@ -29,7 +29,7 @@ The [AI build](../ai-service/render-build.sh) installs torch 2.14.0+cpu and torc
 | Scope | Environment |
 | --- | --- |
 | Both, manual | Set AI_SERVICE_SECRET to the identical value on both services. Generate 32 random bytes with a password manager and encode as 64 hex characters. Never put this in VITE_ variables, source, URLs, logs or screenshots. |
-| Web, manual | MONGO_URI must use mongodb+srv and explicitly select /pashusafe_test_demo before the query string. AI_SERVICE_URL must be the actual AI HTTPS origin, without a trailing slash or path. Verify domain ownership before using it. |
+| Web, manual | MONGO_URI must use mongodb+srv and explicitly select /pashusafe_demo before the query string. AI_SERVICE_URL must be the actual AI HTTPS origin, without a trailing slash or path. Verify domain ownership before using it. |
 | Web, automatic | Render generates a separate JWT_SECRET. Rotation signs officers out. CLIENT_URL defaults to RENDER_EXTERNAL_URL. Override only for an exact canonical custom HTTPS origin. RENDER=true enables one trusted proxy hop. |
 | Web, blueprint | NODE_VERSION=24, NODE_ENV=production, EVIDENCE_ENABLED=false, AI_REQUEST_TIMEOUT=30000 and DEMO_TEAMS=Demo Patrol,Demo Rescue. |
 | AI, blueprint | PYTHON_VERSION=3.12.12, APP_ENV=production, DEVICE=cpu, YOLO_OFFLINE=true, YOLO_AUTOINSTALL=false, MAX_FILE_SIZE_MB=4, MAX_IMAGE_DIMENSION=2560, MAX_IMAGE_PIXELS=2100000. OMP_NUM_THREADS, MKL_NUM_THREADS and OPENBLAS_NUM_THREADS are 1. MALLOC_ARENA_MAX=2. Model, image size and confidence thresholds retain their existing defaults. |
@@ -38,11 +38,11 @@ The [AI build](../ai-service/render-build.sh) installs torch 2.14.0+cpu and torc
 ## Deployment sequence after authorization
 
 1. Review the changes and publish the chosen revision only after approval. Keep .env files, secrets, weights, sample downloads and generated build outputs out of Git.
-2. Create an [Atlas Free cluster](https://www.mongodb.com/docs/atlas/tutorial/deploy-free-tier-cluster/) in a nearby region. Create a database user with readWrite on **only** pashusafe_test_demo. Use a unique password. Select the Atlas driver URI, URL-encode special characters in credentials, keep TLS enabled and include the named database. The app needs transactions and index creation including 2dsphere.
+2. Create an [Atlas Free cluster](https://www.mongodb.com/docs/atlas/tutorial/deploy-free-tier-cluster/) in a nearby region. Create a database user with readWrite on **only** pashusafe_demo. Use a unique password. Select the Atlas driver URI, URL-encode special characters in credentials, keep TLS enabled and include the named database. The app needs transactions and index creation including 2dsphere.
 3. In Render select New → Blueprint, connect the repository and select render.yaml. Check both plans before applying. [Blueprint variables](https://render.com/docs/blueprint-spec) marked sync false are supplied manually. Set the same AI secret twice. If the AI hostname is unknown, temporarily set AI_SERVICE_URL to `https://pending.invalid`. It cannot serve detections. Never guess the URL. First creation triggers a build even when subsequent auto-deploys are off.
 4. In the web service Connect → Outbound panel copy **all** [regional outbound CIDRs](https://render.com/docs/outbound-ip-addresses) into the [Atlas IP access list](https://www.mongodb.com/docs/atlas/security/ip-access-list/). The ranges are shared, so strong database credentials remain essential. Never use 0.0.0.0/0. The first Express start may fail until access is configured. AI needs no database access.
 5. Verify the AI domain in its own dashboard. Require GET /ready to return HTTP 200 and GET /health to report modelLoaded true. Install the exact AI_SERVICE_URL on the web service and manually redeploy it. Confirm GET /api/v1/health reports databaseStatus connected. Use the web origin directly, outside any iframe.
-6. To seed the officer, temporarily allow the workstation IP in Atlas. In a fresh local PowerShell session inside server with dependencies installed, supply DEMO_MONGO_URI for this demo database through a secret manager. Follow the [masked seeding block](../README.md#windows-setup-for-an-isolated-demonstration) starting at AUTHORITY_NAME. Use a fictional officer, non-deliverable email and unique password. Run the seeder once. Skip local replica initialization and never run verification scripts on Atlas. Close the shell and remove the workstation IP rule. Do not give visitors officer credentials.
+6. Use an existing authorized fictional officer for this Atlas database. The local seed:authority script is restricted to pashusafe_test_demo and cannot provision pashusafe_demo. If a hosted officer is missing, arrange separate provisioning before rehearsing protected workflows. Never run local test scripts against Atlas.
 7. Development still uses localhost:5173 and the localhost API by default. If a local AI secret is configured, set it on both servers. Production React uses its own origin. A standalone static preview requires a proxy. Rehearse the built client through Express.
 
 ## Verification and recovery
@@ -85,3 +85,22 @@ A separate temporary Windows Python environment installed the CPU wheels and req
 | Final private memory | 401.2 |
 
 These measurements include the test client in the same Python process. They exclude Render startup, network and Linux container overhead. The test used one repeated resized image. Long-running memory growth and worst-case input remain unmeasured. Treat the 512 MB tier as a candidate requiring a hosted trial. Preserve the local fallback.
+
+## Startup troubleshooting
+
+Find the last line beginning with `[startup] failed`. Share only its stage and category. Logs intentionally omit settings, ports, hosts, driver messages and stacks. The web service does not probe the AI endpoint during startup. A wrong but valid AI hostname or a mismatched shared key can break inference after the server is ready.
+
+| Category or stage | Action |
+| --- | --- |
+| missing_* | Supply the named key on the web service. CLIENT_URL can instead come from Render's automatic RENDER_EXTERNAL_URL. Blueprint prompts for sync-false inputs at creation. Check existing services separately. |
+| invalid_CLIENT_URL or invalid_AI_SERVICE_URL | Use the respective exact HTTPS origin, optionally with one trailing slash. No paths, query, fragment, user information or surrounding whitespace. Omit CLIENT_URL on the default Render domain. |
+| invalid_JWT_SECRET, invalid_AI_SERVICE_SECRET or shared_service_secrets | Use two independent random secrets. JWT needs at least 32 bytes. AI needs at least 32 visible non-space ASCII characters. Copy only the AI key to FastAPI. Rotating the JWT key ends sessions. |
+| missing_demo_database or unexpected_demo_database | Explicitly select /pashusafe_demo between the Atlas host and any query string. A root slash or database in an option alone is insufficient. Preserve the driver options. Do not point this service at operational data. |
+| atlas_srv_required or invalid_MONGO_URI | Use the Atlas SRV driver URI with correctly encoded credentials. Check scheme, separators, database path, options and percent escapes. |
+| mongodb_authentication_failed or mongodb_permission_denied | Check the Atlas database user, current password, authentication database and readWrite scope on the isolated demo database. Atlas console credentials are separate. |
+| mongodb_connection_timeout, mongodb_connection_refused, mongodb_server_selection_failed or mongodb_connection_failed | Check cluster state, network access list, Render outbound CIDRs, routing and availability. Selection failures alone cannot prove an IP restriction. |
+| mongodb_dns_failed or mongodb_tls_failed | Verify the Atlas hostname, DNS resolution and certificate chain. Keep TLS verification enabled. |
+| invalid_NODE_ENV, invalid_PORT or evidence_enabled | Restore the Blueprint production configuration. Leave PORT to Render and evidence disabled. |
+| dependency_load_failed or initialization_failed | Use the stage to check server runtime dependencies, app imports, evidence scheduling in development, HTTP creation or Socket.IO setup. Check build results and Node version. |
+| port_in_use, port_permission_denied or http_bind_failed | Check listener collisions, privileges and platform port injection. |
+| No startup line or exit after ready | Check build and start commands, Node bootstrap, platform termination, memory, health checks and runtime errors. Failures before Node loads the entry point and hard process kills cannot be classified by the application. |

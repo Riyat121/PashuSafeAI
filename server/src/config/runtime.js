@@ -1,5 +1,5 @@
-import 'dotenv/config';
-
-if (process.env.NODE_ENV === 'production') {
-  process.env.CLIENT_URL ||= process.env.RENDER_EXTERNAL_URL || '';
+// Hosted services use injected variables only. Preserve local development files.
+if (process.env.NODE_ENV !== 'production' && !process.env.RENDER) {
+  const { default: dotenv } = await import('dotenv');
+  dotenv.config({ quiet:true, path:process.env.DOTENV_CONFIG_PATH || '.env' });
 }

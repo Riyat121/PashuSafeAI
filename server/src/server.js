@@ -1,31 +1,48 @@
-import './config/runtime.js';
-import {cleanupEvidence} from './services/evidence.service.js';
-import { validateDeployment } from './middleware/deployment.js';
 import { createServer } from 'node:http';
-import { attachSockets } from './config/socket.js';
-import app from './app.js';
-import connectDB from './config/db.js';
+import { once } from 'node:events';
+import { configureStartup, categoryFor } from './config/startup.js';
 
-const port = Number(process.env.PORT) || 5000;
+let stage;
+function enter(next) {
+  stage = next;
+  console.log('[startup] stage=' + stage);
+}
 
-const startServer = async () => {
-  validateDeployment(process.env);
-  // Do not accept requests until the database connection is ready.
+async function startServer() {
+  enter('configuration');
+  await import('./config/runtime.js');
+  const port = configureStartup(process.env);
+  const production = process.env.NODE_ENV === 'production';
+
+  // Load modules that capture origins only after validating and normalizing them.
+  enter('application');
+  const { default:app } = await import('./app.js');
+  const { default:connectDB } = await import('./config/db.js');
+  const { cleanupEvidence } = await import('./services/evidence.service.js');
+
+  enter('mongodb');
   await connectDB();
-  const sweep=()=>cleanupEvidence().catch(()=>console.warn('Evidence cleanup will retry.'));
-  if (process.env.NODE_ENV !== 'production') {
+  if (!production) {
+    enter('evidence');
+    const sweep = () => cleanupEvidence().catch(() => console.warn('Evidence cleanup will retry.'));
     sweep();
-    setInterval(sweep,300000).unref();
+    setInterval(sweep, 300000).unref();
   }
 
+  enter('http');
   const http = createServer(app);
+  enter('socket_io');
+  const { attachSockets } = await import('./config/socket.js');
   attachSockets(http);
-  http.listen(port, process.env.NODE_ENV === "production" ? "0.0.0.0" : undefined, () => {
-    console.log(`PashuSafe AI server is listening on port ${port}`);
-  });
-};
 
-startServer().catch(() => {
-  console.error('Startup failed. Check the service origins, secrets and database configuration.');
-  process.exit(1);
+  enter('listen');
+  http.listen(port, production ? '0.0.0.0' : undefined);
+  await once(http, 'listening');
+  enter('ready');
+}
+
+startServer().catch(error => {
+  const category = categoryFor(stage, error);
+  process.stderr.write('[startup] failed stage=' + stage + ' category=' + category + '\n',
+    () => process.exit(1));
 });
