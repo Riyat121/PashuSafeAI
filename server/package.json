@@ -1,0 +1,40 @@
+{
+  "name": "pashusafe-ai-server",
+  "version": "1.0.0",
+  "description": "Express backend for PashuSafe AI",
+  "main": "src/server.js",
+  "scripts": {
+    "verify:livestock": "node scripts/verify-livestock.js",
+    "verify:analytics": "node scripts/verify-analytics.js",
+    "verify:module10": "node scripts/verify-module10.js",
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "seed:authority": "node scripts/seed-authority.js",
+    "verify:authority": "node scripts/verify-authority.js",
+    "verify:db": "node scripts/verify-db.js",
+    "test": "node --test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "axios": "^1.22.0",
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "form-data": "^4.0.7",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.6",
+    "multer": "^2.5.0",
+    "sharp": "^0.35.6",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14",
+    "socket.io-client": "^4.8.1"
+  }
+}

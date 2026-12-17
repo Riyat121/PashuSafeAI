@@ -1,0 +1,10 @@
+.analytics .sheet{background:white;border:1px solid #e2e8f0;border-radius:14px;padding:1rem;overflow-wrap:anywhere}
+.analytics h2{font-weight:650;font-size:1rem;margin-bottom:.7rem}
+.analytics label{font-size:.78rem;font-weight:550;color:#475569;min-width:0}
+.analytics :is(select,input:not([type=checkbox]),textarea){display:block;background:white;border:1px solid #cbd5e1;border-radius:8px;padding:.55rem;margin-top:.25rem;width:100%;font-size:.875rem;color:#1e293b}
+.analytics :is(button,summary){cursor:pointer}
+.analytics .primary{background:#4338ca;color:white;font-weight:600;border-radius:8px;padding:.6rem .95rem}
+.analytics button:disabled{opacity:.5}
+.analytics dialog{overflow-wrap:anywhere}
+.analytics summary{color:#4338ca;font-weight:600}
+.analytics button:focus-visible{outline:3px solid #818cf8;outline-offset:2px}

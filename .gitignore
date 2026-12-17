@@ -1,0 +1,113 @@
+# Node.js
+node_modules/
+npm-debug.log*
+
+# Environment files (keep the example template)
+.env
+.env.*
+!.env.example
+
+# Python virtual environments and caches
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Downloaded AI model weights are large and have separate distribution terms
+ai-service/models/*.pt
+ai-service/models/*.onnx
+ai-service/models/*.engine
+ai-service/tests/samples/
+
+# Build output
+dist/
+build/
+coverage/
+# Local tools, logs and caches
+.vscode/
+.idea/
+*.log
+*.log.*
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+.cache/
+.vite/
+.coverage*
+htmlcov/
+*.egg-info/
+.tox/
+.nox/
+.venv*/
+venv*/
+ENV/
+env.local
+*.env
+*.env.*
+!.env.example
+
+# Private keys, tokens and local credentials
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.kdbx
+id_rsa*
+id_ed25519*
+.npmrc
+.netrc
+.pypirc
+.aws/
+.ssh/
+secrets/
+secrets.*
+credentials/
+credentials.*
+*service-account*.json
+*serviceAccount*.json
+*.secret
+*.local
+
+# Model and training artifacts
+*.pt
+*.pth
+*.onnx
+*.engine
+*.safetensors
+*.weights
+*.ckpt
+*.tflite
+*.h5
+*.torchscript
+*.bin
+runs/
+
+# Runtime storage, private evidence and database dumps
+.pashusafe-evidence/
+evidence/
+uploads/
+*.db
+*.db-*
+*.sqlite*
+*.bson
+*.wt
+WiredTiger*
+mongod.lock
+dump/
+dbdata/
+mongo-data/
+*.dump
+*.bak
+*.rdb
+*.archive
+*.sql.gz
+
+# Generated archives (keep the curated presentation bundle)
+*.zip
+!docs/screenshots-final.zip

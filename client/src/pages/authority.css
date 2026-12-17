@@ -1,0 +1,9 @@
+.authority button { cursor:pointer; }
+.authority button:disabled { cursor:default; }
+.authority select, .authority input[type=search] {
+  min-height:38px; border:1px solid #cbd5e1; border-radius:8px;
+  font-size:13px; padding:6px 12px; background:white; max-width:100%;
+}
+.authority dialog select { display:block; width:100%; margin:6px 0; }
+.authority dialog[open] { position:fixed; inset:0 0 0 auto; max-height:100dvh; }
+@media(max-width:600px) { .authority input[type=search] { flex-basis:100%; } }

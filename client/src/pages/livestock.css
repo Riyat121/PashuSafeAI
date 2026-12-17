@@ -1,0 +1,16 @@
+.stock .stock-sheet{min-width:0;padding:1.1rem;background:white;border:1px solid #e2e8f0;border-radius:14px;overflow-wrap:anywhere}
+.stock h2{font-size:1rem;font-weight:650;margin-bottom:.65rem}
+.stock h3{font-weight:600}
+.stock label{min-width:0;font-size:.8rem;font-weight:550}
+.stock input:not([type=checkbox],[type=file]),.stock select,.stock textarea{display:block;min-width:0;width:100%;max-width:100%;padding:.55rem;border:1px solid #cbd5e1;border-radius:8px;background:white;font-weight:400;margin-top:.25rem}
+.stock :is(button,summary){cursor:pointer}
+.stock .stock-button{background:#4338ca;color:white;font-weight:600;border-radius:8px;padding:.65rem .95rem}
+.stock button:disabled{opacity:.45;cursor:default}
+.stock summary{font-weight:600;color:#4338ca}
+.stock td,.stock th{padding:.85rem .6rem;border-bottom:1px solid #e2e8f0}
+.stock th{background:#f8fafc;color:#475569}
+@media print{
+ body:has(#animal-print) *:not(:has(#animal-print),#animal-print,#animal-print *){display:none!important}
+ body:has(#animal-print) *:has(#animal-print){display:contents!important}
+ #animal-print{position:absolute;left:1cm;top:1cm;border:1px solid #999;padding:1cm}
+}
