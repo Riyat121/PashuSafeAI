@@ -87,6 +87,7 @@ export default function Feed({camera,state,room,token,command,update,compact=fal
       setEditing(false);setError('');if(!room)update();
     }catch{setError('Could not save. Draw 3–24 ordered points and check access.')}
   }
+  const [loop,setLoop]=useState(true);
   const calibration=!live&&!room;
   const ready=live?hardware.status==='ready':!!url;
   return <section className="cc-panel">
@@ -94,8 +95,9 @@ export default function Feed({camera,state,room,token,command,update,compact=fal
     <p>{camera.id} · {camera.section} · {live?'Authorized camera':'Recorded CCTV simulation'}</p>
     {live?<button disabled={running||!!hardware.stream} onClick={hardware.startCamera}>Enable camera</button>:
       <input aria-label="Recorded CCTV video" type="file" accept="video/mp4,video/webm" disabled={running} onChange={load}/>}
+    {room&&<label><input type="checkbox" checked={loop} onChange={e=>setLoop(e.target.checked)}/> Loop recording · simulation only</label>}
     <div className="cc-screen">
-      <video muted playsInline ref={video} src={live?undefined:url||undefined} onLoadedMetadata={e=>{
+      <video loop={!!room&&loop} muted playsInline ref={video} src={live?undefined:url||undefined} onLoadedMetadata={e=>{
         if(!live)e.currentTarget.currentTime=.01;
       }} onEnded={()=>{setRunning(false);setError('Recording ended · feed unavailable');if(room)command('stop')}}
         onError={()=>{setRunning(false);setError('Video unavailable. Try another clip.')}}/>

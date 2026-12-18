@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {locate,project,crossing,validFix,match,speechKey,phrase} from '../src/cctv/match.js';
+import {simulationPosition,locate,project,crossing,validFix,match,speechKey,phrase} from '../src/cctv/match.js';
 const now=100000;
 function fix(distance,reverse=false){
   const p=locate(crossing-distance);
@@ -37,4 +37,14 @@ test('voice identity changes with hazard, authority status and escalation only',
   for(const patch of [{id:'b'},{status:'verified'},{zone:4}])assert.notEqual(speechKey(a),speechKey({...a,...patch}));
   assert.match(phrase(a,'en-IN'),/Possible/);
   assert.match(phrase({...a,status:'verified'},'en-IN'),/Verified/);
+});
+
+test('60 km/h reaches preliminary zone in 30 seconds and pending escalates without review',()=>{
+  const drive={start:now,offset:0,speed:60};
+  for(const [zone,seconds] of [0,31,91,121,139].entries()){
+    const remaining=crossing-simulationPosition(drive,now+seconds*1000);
+    assert.equal(match(h,fix(remaining),now).zone,zone);
+  }
+  assert.equal(match(h,fix(-10),now),null);
+  assert.equal(match(h,fix(100,true),now),null);
 });

@@ -25,7 +25,7 @@ export function createRoom(){
 }
 export function snapshot(r){
   const {camera,state,code,drive,version}=r;
-  return {camera,state,code,drive,version,now:Date.now(),rules};
+  return {camera,state,code,drive,version,resetId:r.resetId||0,now:Date.now(),rules};
 }
 export function broadcast(r){
   r.version++;
@@ -43,16 +43,25 @@ export function command(r,{type,id,speed,roi}){
     r.epoch=(r.epoch||0)+1;
   } else if(type==='drive'){
     if(![60,90,120,180,240].includes(speed)) throw new ApiError(400,'Choose a demo speed.');
-    Object.assign(d,{start:now,speed,offset:0});
+    Object.assign(d,{start:now,session:now,paused:false,speed,offset:0});
     log(s,'Simulated journey started · '+speed+' km/h');
+  } else if(type==='pause' && d.start){
+    d.offset+=Math.max(0,now-d.start)*d.speed/3600;
+    d.start=null;
+    d.paused=true;
+    log(s,'Journey paused');
+  } else if(type==='resume' && d.paused){
+    d.start=now;
+    d.paused=false;
+    log(s,'Journey resumed');
   } else if(type==='end'){
-    Object.assign(d,{start:null,offset:0});
+    Object.assign(d,{start:null,paused:false,offset:0});
     log(s,'Simulated journey ended');
   } else if(type==='stop'){
     interrupt(s,'Feed unavailable');
     r.epoch=(r.epoch||0)+1;
   } else if(type==='reset'){
-    r.state=monitor();r.drive={speed:90,offset:0};r.epoch=(r.epoch||0)+1;
+    r.resetId=(r.resetId||0)+1; r.state=monitor();r.drive={speed:90,offset:0};r.epoch=(r.epoch||0)+1;
     log(r.state,'Simulation reset');
   } else if(h && active(h)){
     if(type==='verify' && h.status==='pending'){

@@ -96,7 +96,7 @@ function Scenario(){
         <button onClick={()=>{toggle(false);setParams({});set(null);setError('')}}>Leave</button>
       </div>
       {state?.code===code&&<div className={combined?'cc-grid':'cc-single'}>
-        {(combined||role==='CCTV')&&<Feed camera={state.camera} room={code} command={command} update={accept} state={state.state}/>}
+        {(combined||role==='CCTV')&&<Feed key={code+":"+state.resetId} camera={state.camera} room={code} command={command} update={accept} state={state.state}/>}
         {(combined||role==='Driver')&&<Receiver demo={state} command={command}/>}
         {(combined||role==='Authority')&&<Control state={state.state} command={command} skew={state.skew}/>}
       </div>}

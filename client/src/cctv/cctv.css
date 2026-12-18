@@ -43,3 +43,7 @@
 body:has(.cc-full){overflow:hidden}
 @media(min-width:1180px){.cc-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1.15fr) minmax(0,1fr)}}
 @media(max-width:600px){.cc-panel{padding:12px}.cc-head span{margin:0}.cc-shell .cc-actions>*{flex:1 1 auto}.cc-full{padding:8px}}
+
+.cc-driver .cc-banner[data-zone="3"]{background:#b84008;color:white}
+.cc-driver .cc-banner[data-zone="4"]{background:#971027;color:white;box-shadow:inset 0 0 0 3px #ffacac}
+.cc-driver .cc-banner b{font-size:17px}

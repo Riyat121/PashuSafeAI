@@ -64,3 +64,22 @@ test('simulation roles share updates only by room and cannot self-verify by obse
   feed(a.state,5000);feed(a.state,7000);
   assert.equal(a.state.hazards[0].status,'resolved');
 });
+
+test('pause and resume preserve distance and journey identity while restart and reset clear progress',()=>{
+  const r=room(createRoom().code);
+  command(r,{type:'drive',speed:60});
+  const session=r.drive.session;
+  r.drive.start-=30000;
+  command(r,{type:'pause'});
+  const distance=r.drive.offset;
+  assert.ok(distance>=500);
+  assert.equal(r.drive.start,null);
+  command(r,{type:'resume'});
+  assert.equal(r.drive.offset,distance);
+  assert.equal(r.drive.session,session);
+  command(r,{type:'drive',speed:60});
+  assert.equal(r.drive.offset,0);
+  command(r,{type:'reset'});
+  assert.equal(r.resetId,1);
+  assert.equal(r.drive.start,undefined);
+});

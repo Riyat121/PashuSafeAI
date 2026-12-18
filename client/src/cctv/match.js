@@ -6,6 +6,10 @@ const lengths=road.map((p,i)=>i?distanceMeters(road[i-1],p):0);
 const offsets=lengths.map((_,i)=>lengths.slice(0,i+1).reduce((a,b)=>a+b,0));
 export const end=offsets.at(-1);
 export const crossing=offsets[7];
+export function simulationPosition(d,now){
+  const elapsed=d.start?Math.max(0,now-d.start):0;
+  return Math.min(end,Math.max(0,crossing-2500)+d.offset+elapsed*d.speed/3600);
+}
 const configured=(import.meta.env?.VITE_CCTV_ZONES_M||'').split(',').map(Number);
 export const zones=configured.length===5&&configured.every((x,i)=>Number.isFinite(x)&&x>0&&x<=10000&&(!i||x<configured[i-1]))
   ?configured:[3000,2000,1000,500,200];
@@ -56,7 +60,7 @@ export function match(h,fix,now,previous){
   return {...h,distance,zone,approach,eta:approach&&fix.speed>1?Math.round(distance/fix.speed):null,
     confidence:onRoute&&sign&&expected?'Corridor match':'Reduced confidence · route or heading uncertain'};
 }
-export const levels=['Monitoring','Possible hazard','Advisory','Near','Close'];
+export const levels=['Monitoring','Preliminary alert','Advisory','Near hazard','Critical proximity'];
 export const speechKey=h=>[h.id,h.status,h.zone].join(':');
 export function phrase(h,lang){
   const confirmed=h.status==='verified';
@@ -65,6 +69,6 @@ export function phrase(h,lang){
     return (confirmed?'पुष्ट सूचना। ':'संभावित खतरा। ')+species+' आगे लगभग '+Math.round(h.distance)+' मीटर दूर। सावधान रहें।';
   }
   const animal=h.animalType==='cow'?'cattle':h.animalType;
-  return (confirmed?'Verified hazard. ':'Possible sighting. ')+animal+' reported '+
+  return (confirmed?'Verified hazard. ':'Possible ')+animal+' detected '+
     (h.zone===4?'nearby. Stay alert.':'approximately '+Math.round(h.distance)+' metres ahead.');
 }
