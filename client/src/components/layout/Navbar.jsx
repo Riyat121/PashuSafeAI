@@ -2,7 +2,7 @@ import useSocket from '../../hooks/useSocket.js';
 import { Menu, PanelLeftClose, PanelLeftOpen, Wifi, WifiOff } from 'lucide-react';
 
 const pageTitles = {
-  '/journey':'Receive warnings', '/authority/cctv':'CCTV Monitoring', '/cctv-demo':'CCTV simulation',
+  '/monitoring':'CCTV Monitoring','/journey':'Driver Mode', '/authority/cctv':'CCTV Monitoring', '/cctv-demo':'CCTV simulation',
   '/': 'Overview',
   '/detection': 'AI Animal Detection',
   '/authority': 'Authority Portal',

@@ -47,3 +47,20 @@ body:has(.cc-full){overflow:hidden}
 .cc-driver .cc-banner[data-zone="3"]{background:#b84008;color:white}
 .cc-driver .cc-banner[data-zone="4"]{background:#971027;color:white;box-shadow:inset 0 0 0 3px #ffacac}
 .cc-driver .cc-banner b{font-size:17px}
+
+.cc-progress{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.cc-progress li{display:flex;gap:7px;align-items:center;border:1px solid #cbd5e1;background:white;color:#475569;border-radius:8px;padding:8px;font-size:12px;font-weight:650}
+.cc-progress li span:first-child{display:grid;place-items:center;border-radius:50%;width:22px;height:22px;flex:none;background:#e2e8f0}
+.cc-progress li[data-reached=true]{background:#312e81;color:white;border-color:#312e81}
+.cc-progress li[data-reached=true] span:first-child{background:#fcd34d;color:#172554}
+.cc-shell input[type=checkbox]{min-height:0;vertical-align:middle;width:18px;height:18px}
+.cc-full{gap:7px;padding:10px}
+.cc-full .cc-head{padding:7px 14px}
+.cc-full .cc-panel{padding:11px;gap:7px}
+.cc-full .cc-map{height:clamp(190px,27vh,330px)}
+@media(min-width:700px){.cc-progress{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px){
+ .cc-full .cc-grid{grid-template-columns:minmax(0,1.14fr) minmax(0,1.1fr) minmax(0,.92fr)}
+ .cc-progress{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .cc-full .cc-panel{max-height:calc(100dvh - 205px);overflow:auto}
+}

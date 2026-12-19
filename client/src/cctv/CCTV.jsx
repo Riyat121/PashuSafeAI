@@ -1,3 +1,4 @@
+import {milestones} from './milestones.js';
 import {useCallback,useEffect,useRef,useState} from 'react';
 import {useSelector} from 'react-redux';
 import {Link,useSearchParams} from 'react-router-dom';
@@ -78,7 +79,7 @@ function Scenario(){
   const join=(room,view)=>setParams({room,role:view});
   const combined=role==='Combined';
   return <div className={'cc-shell '+(full?'cc-full':'')}>
-    <div className="cc-head"><Radio size={18}/> <strong>One Camera. Every Approaching Vehicle.</strong>
+    <div className="cc-head"><Radio size={18}/> <strong>CCTV to driver · Live demonstration</strong>
       <span>Simulation · {connection}</span></div>
     <p>Fictional road and GPS · recorded CCTV · real YOLO · temporary decisions only</p>
     {error&&<p role="alert">{error}</p>}
@@ -95,6 +96,11 @@ function Scenario(){
         <button onClick={()=>toggle(!full)}><Maximize size={15}/>{full?'Exit':'Present'}</button>
         <button onClick={()=>{toggle(false);setParams({});set(null);setError('')}}>Leave</button>
       </div>
+      {state?.code===code&&<ol className="cc-progress" aria-label="Simulation milestones">
+        {milestones(state.state,state.drive.session).map(([label,reached],i)=><li key={label} data-reached={reached}>
+          <span aria-hidden="true">{reached?'✓':i+1}</span>{label}<span className="sr-only">{reached?' reached':' waiting'}</span>
+        </li>)}
+      </ol>}
       {state?.code===code&&<div className={combined?'cc-grid':'cc-single'}>
         {(combined||role==='CCTV')&&<Feed key={code+":"+state.resetId} camera={state.camera} room={code} command={command} update={accept} state={state.state}/>}
         {(combined||role==='Driver')&&<Receiver demo={state} command={command}/>}

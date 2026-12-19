@@ -24,7 +24,7 @@ export default function Analytics(){
   },[params]);
   return <div className="analytics space-y-5 text-sm text-slate-800">
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <div><h1 className="text-2xl font-bold tracking-tight">Hotspot investigations</h1>
+      <div><h1 className="text-2xl font-bold tracking-tight">Hotspot investigations</h1><p className="mt-2 max-w-2xl text-sm leading-6">Use sighting frequency to prioritize high-risk locations. Investigate possible causes such as garbage accumulation or damaged fencing before recommending cleanup or repairs. Before-and-after trends alone cannot establish effectiveness.</p>
         <p className="text-slate-500">India Standard Time · Confirmed history includes expired and resolved cases</p></div>
       <button className="primary" onClick={()=>{dates(false);change({mode:demo?'real':'demo',...(demo?{}:{days:'30'}),species:''});}}>
         {demo?'Return to real data':'Explore simulation'}</button>

@@ -108,11 +108,11 @@ export async function reviewList(query) {
     resolved:{status:'resolved'}, rejected:{status:'rejected'},
   };
   if (![tab,page,search,animalType,source].every(v => typeof v === 'string') ||
-      !Object.hasOwn(tabs,tab) || !/^[1-9]\d{0,5}$/.test(page) || search.length > 100 ||
+      (!Object.hasOwn(tabs,tab) && tab!=='history') || !/^[1-9]\d{0,5}$/.test(page) || search.length > 100 ||
       (animalType && !Incident.schema.path('animalType').enumValues.includes(animalType)) ||
       (source && !Incident.schema.path('source').enumValues.includes(source)))
     throw new ApiError(400,'Invalid review filters.');
-  const filter = { ...tabs[tab] };
+  const filter = tab==='history'?{}:{ ...tabs[tab] };
   if (animalType) filter.animalType = animalType;
   if (source) filter.source = source;
   if (search.trim()) {

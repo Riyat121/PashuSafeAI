@@ -1027,3 +1027,7 @@ Keep local values private. All VITE_ variables are visible in the browser.
 ## Module 14 · CCTV monitoring
 
 Open /cctv-demo for isolated recorded YOLO inference and synchronized driver and authority views. /journey is the GPS-only receiver. Officers manage cameras at /authority/cctv. Live sources use existing incident review. Recordings use bounded in-memory rooms. No additional hosted service is required. Keep CCTV_PUBLIC_PROVISIONAL disabled for public deployments. Browser monitoring requires an active tab. See the [configuration, testing and demonstration guide](docs/CCTV_GUIDE.md).
+
+## Module 15 · Consolidated navigation
+
+Use Experience Live Demo (/cctv-demo) for the six-stage presentation. CCTV Monitoring (/monitoring) groups image reports, recorded simulation and protected camera access. Driver Mode (/driver-mode) starts with GPS alerts. Dashcam Detection is opt-in. Authority Portal includes searchable history and seven queue views. Existing deep links remain available. See the [walkthrough, screenshots and local verification](docs/MODULE_15.md).

@@ -12,11 +12,12 @@ import './authority.css';
 
 const labels = {pending:'Pending verification',active:'Active hazards',assigned:'Assigned incidents',
   expired:'Expired awaiting review',resolved:'Resolved incidents',rejected:'Rejected'};
-const tabs = Object.keys(labels);
+const queues={overview:'Overview',pending:labels.pending,active:labels.active,assigned:labels.assigned,resolved:labels.resolved,closed:'Rejected and expired incidents',history:'Incident history'};
 
 export default function AuthorityDashboard() {
   const {officer,csrfToken} = useSelector(s=>s.auth);
   const dispatch = useDispatch();
+  const [view,setView]=useState('overview');
   const [query,setQuery] = useState({tab:'pending',page:1,search:'',animalType:'',source:''});
   const [data,setData] = useState(null);
   const [id,open] = useState(null);
@@ -60,6 +61,12 @@ export default function AuthorityDashboard() {
   },[query,id,version,handleError]);
 
   function filter(patch) {
+    if(patch.tab){
+      setView(['expired','rejected'].includes(patch.tab)?'closed':patch.tab);
+      if(patch.tab==='overview')patch={tab:'pending',search:'',source:'',animalType:''};
+      if(patch.tab==='closed')patch={tab:'rejected'};
+      setData(null);
+    }
     setQuery(old=>({...old,page:1,...patch}));
     setLoading(true);
   }
@@ -79,8 +86,8 @@ export default function AuthorityDashboard() {
       <div className="flex gap-2"><Button variant="secondary" aria-label="Refresh" onClick={refresh}><RefreshCw size={16}/></Button>
         <Button variant="secondary" onClick={()=>dispatch(logout())}><LogOut size={16}/> Sign out</Button></div>
     </header>
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
-      {tabs.slice(0,5).map(tab=><button key={tab} onClick={()=>filter({tab})}
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
+      {Object.keys(labels).map(tab=><button key={tab} onClick={()=>filter({tab})}
         className="rounded-xl border border-slate-200 bg-white p-4 text-left shadow-sm hover:border-indigo-400">
         <span className="text-xs font-medium text-slate-500">{labels[tab]}</span>
         <strong className="mt-2 block text-2xl tabular-nums">{data?.stats[tab] ?? '—'}</strong>
@@ -88,10 +95,13 @@ export default function AuthorityDashboard() {
     </div>
     {error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-800">{error}</p>}
     <section className="rounded-xl border border-slate-200 bg-white shadow-sm">
-      <nav className="flex overflow-auto border-b border-slate-200 px-2" aria-label="Incident queues">
-        {tabs.map(tab=><button key={tab} aria-pressed={query.tab===tab} onClick={()=>filter({tab})}
-          className="border-b-2 border-transparent px-4 py-3 text-sm font-medium text-slate-600 capitalize aria-pressed:border-indigo-600 aria-pressed:text-indigo-700">{tab}</button>)}
+      <nav className="flex flex-wrap border-b border-slate-200 px-2" aria-label="Incident queues">
+        {Object.keys(queues).map(tab=><button key={tab} aria-pressed={view===tab} onClick={()=>filter({tab})}
+          className="border-b-2 border-transparent px-4 py-3 text-sm font-medium text-slate-600 aria-pressed:border-indigo-600 aria-pressed:text-indigo-700">{queues[tab]}</button>)}
       </nav>
+      {view==='overview'&&<p className="px-4 pt-4 font-semibold">Pending verification · select a queue above to review other reports</p>}
+      {view==='closed'&&<div className="flex flex-wrap gap-2 p-3">{['rejected','expired'].map(tab=><button className="rounded-lg px-4 py-3 aria-pressed:bg-indigo-100" key={tab} aria-pressed={query.tab===tab} onClick={()=>filter({tab})}>{labels[tab]}</button>)}</div>}
+      {view==='history'&&<p className="px-4 pt-4 text-sm">All reports, newest first. Open a report for its activity timeline.</p>}
       <div className="flex flex-wrap gap-3 p-4">
         <input type="search" aria-label="Search reports" className="min-w-0 flex-1" placeholder="Incident ID, location, animal or team"
           value={query.search} onChange={e=>filter({search:e.target.value})} maxLength={100}/>

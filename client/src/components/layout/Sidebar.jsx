@@ -1,31 +1,10 @@
-import {
-  Cctv, Navigation, Activity, Radio, ShieldCheck,
-  AlertTriangle,
-  BarChart3,
-  ChevronLeft,
-  ClipboardList,
-  LayoutDashboard,
-  PawPrint,
-  ScanLine,
-  Truck,
-} from 'lucide-react';
-import { NavLink } from 'react-router-dom';
-
-const navigation = [
-  { label: 'Overview', to: '/', icon: LayoutDashboard, end: true },
-  { label: 'AI Detection', to: '/detection', icon: ScanLine },
-  { label: 'Live Hazard Map', to: '/map', icon: Activity },
-  { label: 'Incident Management', to: '/incidents', icon: ClipboardList },
-  { label: 'Receive Warnings', to:'/journey', icon: Navigation },
-  { label: 'CCTV Monitoring', to:'/authority/cctv', icon:Cctv },
-  { label: 'Driver Mode', to: '/driver-mode', icon: Truck },
-  { label: 'Live Simulation', to: '/simulation', icon: Radio },
-  { label: 'Authority Portal', to: '/authority', end:true, icon: ShieldCheck },
-  { label: 'Hotspot Analytics', to: '/analytics', icon: BarChart3 },
-  { label: 'Livestock Registry', to: '/livestock', icon: PawPrint },
-];
+import {Cctv,Map,Radio,ShieldCheck,AlertTriangle,BarChart3,ChevronLeft,LayoutDashboard,PawPrint,Truck} from 'lucide-react';
+import {Link,useLocation} from 'react-router-dom';
+import {groups,section} from '../../routes/navigation.js';
+const icons={'/':LayoutDashboard,'/monitoring':Cctv,'/map':Map,'/driver-mode':Truck,'/authority':ShieldCheck,'/analytics':BarChart3,'/livestock':PawPrint,'/cctv-demo':Radio};
 
 function Sidebar({ collapsed, mobileOpen, onClose, onToggleCollapse }) {
+  const current=section(useLocation().pathname);
   const isCollapsed = collapsed && !mobileOpen;
   return (
     <>
@@ -56,56 +35,19 @@ function Sidebar({ collapsed, mobileOpen, onClose, onToggleCollapse }) {
           ) : null}
         </div>
 
-        <div className={`px-3 pt-7 pb-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-slate-500 ${isCollapsed ? 'text-center' : ''}`}>
-          {isCollapsed ? 'Menu' : 'Workspace'}
-        </div>
-        <nav className="scrollbar-thin flex-1 space-y-1 overflow-y-auto px-2.5" aria-label="Main navigation">
-          {navigation.map(({ label, to, icon: Icon, end }) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={end}
-              title={isCollapsed ? label : undefined}
-              onClick={onClose}
-              className={({ isActive }) =>
-                `group flex min-h-10 items-center gap-3 rounded-md px-3 text-[13px] font-medium transition-colors ${
-                  isActive
-                    ? 'bg-white/10 text-white shadow-sm'
-                    : 'text-slate-400 hover:bg-white/5 hover:text-slate-100'
-                } ${isCollapsed ? 'justify-center px-0' : ''}`
-              }
-            >
-              {({ isActive }) => (
-                <>
-                  <Icon
-                    size={17}
-                    strokeWidth={isActive ? 2.2 : 1.8}
-                    className={isActive ? 'text-indigo-300' : ''}
-                    aria-hidden="true"
-                  />
-                  {!isCollapsed ? <span className="truncate">{label}</span> : null}
-                  {isActive && !isCollapsed ? (
-                    <span className="ml-auto size-1.5 rounded-full bg-indigo-300" />
-                  ) : null}
-                </>
-              )}
-            </NavLink>
-          ))}
+        <nav className="flex-1 overflow-y-auto px-3 pb-5" aria-label="Main navigation">
+          {groups.map(([group,links])=><section key={group} className="mt-5 space-y-1">
+            {!isCollapsed&&<h2 className="px-3 pb-1 text-[10px] font-semibold uppercase tracking-widest text-slate-400">{group}</h2>}
+            {links.map(([label,to])=>{
+              const Icon=icons[to],active=current===to;
+              return <Link key={to} to={to} onClick={onClose} title={label} aria-label={label} aria-current={active?'page':undefined}
+                className={'flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium '+(isCollapsed?'justify-center ':'')+
+                  (to==='/cctv-demo'?'bg-indigo-600 text-white hover:bg-indigo-500 '+(active?'ring-2 ring-indigo-300':''):active?'bg-indigo-950 text-indigo-100 ring-1 ring-inset ring-indigo-400':'hover:bg-slate-800 hover:text-white')}>
+                <Icon size={18}/>{!isCollapsed&&label}
+              </Link>
+            })}
+          </section>)}
         </nav>
-
-        <div className="border-t border-white/10 p-3">
-          <div className={`flex items-center gap-3 rounded-md bg-white/5 p-3 ${isCollapsed ? 'justify-center px-1' : ''}`}>
-            <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-slate-700 text-xs font-semibold text-white">
-              PS
-            </div>
-            {!isCollapsed ? (
-              <div className="min-w-0">
-                <p className="truncate text-xs font-semibold text-slate-100">Operations team</p>
-                <p className="truncate text-[11px] text-slate-400">Local workspace</p>
-              </div>
-            ) : null}
-          </div>
-        </div>
         <button
           type="button"
           className="absolute -right-3 top-[84px] hidden size-6 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-sm hover:text-brand lg:flex"

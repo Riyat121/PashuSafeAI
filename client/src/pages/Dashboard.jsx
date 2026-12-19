@@ -31,16 +31,6 @@ function Dashboard() {
     return () => window.clearInterval(timer);
   }, []);
 
-  if (dashboardError && !dashboardLoading && recentIncidents.length === 0) {
-    return (
-      <ErrorState
-        title="Dashboard data is unavailable"
-        message={dashboardError}
-        onRetry={refresh}
-      />
-    );
-  }
-
   return (
     <motion.div
       initial={{ opacity: 0, y: 5 }}
@@ -48,24 +38,20 @@ function Dashboard() {
       transition={{ duration: 0.18 }}
       className="space-y-4"
     >
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-brand">Operations overview</p>
-          <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-950 sm:text-[28px]">Roadside incident monitoring</h2>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
-            AI inference · {inference ? (inference.ok ? 'Last request succeeded' : 'Last request failed') + ' at ' + inference.time.toLocaleTimeString() : 'No result in this session'}
-          </p>
+      <section className="rounded-xl border border-indigo-100 bg-white p-5 sm:p-6">
+        <h2 className="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">Detect Animals. Warn Drivers. Prevent Collisions.</h2>
+        <p className="mt-2 text-sm leading-6 text-slate-600">AI-powered road monitoring and location-based early warnings for animal-related road hazards.</p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Button as={Link} to="/cctv-demo">Experience Live Demo</Button>
+          <Button as={Link} to="/driver-mode" variant="secondary">Start Driver Mode</Button>
+          <Button as={Link} to="/map" variant="secondary">View Hazard Map</Button>
         </div>
-        <Link to="/journey" className="rounded-lg bg-slate-900 px-4 py-3 text-center text-sm font-semibold text-white">Start GPS journey</Link>
-        <Button as={Link} to="/detection" className="w-full sm:w-auto">
-          <ScanLine size={16} aria-hidden="true" />
-          Detect Animal
-        </Button>
-      </div>
-
+      </section>
+      <div className="flex flex-wrap justify-between gap-2 text-sm text-slate-600"><span>Incident records · includes history · excludes simulation rooms</span><Link className="font-semibold text-indigo-700" to="/analytics">Investigate high-risk locations · Officer access →</Link></div>
+      {dashboardError&&!recentIncidents.length?<ErrorState title="Dashboard data is unavailable" message={dashboardError} onRetry={refresh}/>:<>
       <div className="overview grid grid-cols-2 gap-3 xl:grid-cols-4">
-        <StatsCard label="Active verified" value={stats.verified} icon={CheckCircle2} tone="indigo" loading={dashboardLoading} />
-        <StatsCard label="Pending review" value={stats.pending} icon={Clock3} tone="orange" loading={dashboardLoading} />
+        <StatsCard label="Active hazards" value={stats.verified} icon={CheckCircle2} tone="indigo" loading={dashboardLoading} />
+        <StatsCard label="Pending verification" value={stats.pending} icon={Clock3} tone="orange" loading={dashboardLoading} />
         <StatsCard label="Resolved" value={stats.resolved} icon={CheckCircle2} tone="green" loading={dashboardLoading} />
         <StatsCard label="All incidents" value={stats.total} icon={Activity} tone="blue" loading={dashboardLoading} />
       </div>
@@ -78,6 +64,12 @@ function Dashboard() {
         </div>
       ) : null}
 
+      <RecentIncidents
+        incidents={recentIncidents}
+        loading={dashboardLoading}
+        error={dashboardError}
+        onRetry={refresh}
+      />
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1.65fr)_minmax(300px,0.85fr)]">
         <Suspense fallback={<div className="skeleton min-h-[310px] rounded-lg" />}>
           <IncidentChart statusCounts={statusCounts} />
@@ -99,12 +91,10 @@ function Dashboard() {
         </section>
       </div>
 
-      <RecentIncidents
-        incidents={recentIncidents}
-        loading={dashboardLoading}
-        error={dashboardError}
-        onRetry={refresh}
-      />
+      </>}
+      <details className="rounded-lg border bg-white p-4 text-sm"><summary className="cursor-pointer font-semibold">System status</summary>
+        <p>Last AI request · {inference?(inference.ok?'Succeeded':'Failed')+' at '+inference.time.toLocaleTimeString():'No result in this session'}</p>
+      </details>
     </motion.div>
   );
 }

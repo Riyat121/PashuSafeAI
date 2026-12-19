@@ -43,7 +43,7 @@ function Registry({mode,id,navigate}){
   }
   return <div className="stock space-y-4 text-sm text-slate-800">
     <header className="flex flex-wrap items-center justify-between gap-3">
-      <div><h1 className="text-2xl font-bold">Livestock registry</h1>
+      <div><h1 className="text-2xl font-bold">Livestock registry</h1><p className="mt-2 max-w-xl text-sm">Check ear tags and QR codes against registered ownership and transfer records. YOLO cannot identify an individual owner.</p>
         <p className="text-slate-500">Authority workspace · Internal identification only</p></div>
       <button className="stock-button" disabled={busy} onClick={()=>navigate({mode:demo?'real':'demo'})}>
         {demo?'Return to real registry':'Explore livestock simulation'}</button>

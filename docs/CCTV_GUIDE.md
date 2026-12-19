@@ -83,3 +83,7 @@ The old starting point was 4,360 m upstream. At 60 km/h it took about 142 second
 Local Chromium and real CPU YOLO used a short animated cattle still. A 60 km/h journey requested preliminary speech without review and the loop produced 19 observations on one hazard. Combined mode at accelerated speed requested four distinct provisional announcements. In one in-range run the first qualifying observation preceded creation by 1,423 ms and the banner by 1,432 ms. These are local timings, excluding the wait for the first sample. Audio requests were intercepted. Test the actual device, original video and hosted conditions separately.
 
 [60 km/h preliminary](screenshots-cctv/preliminary-60.png) · [Automatic combined view](screenshots-cctv/combined-automatic.png) · [Critical stage](screenshots-cctv/critical.png)
+
+## Module 15 · Consolidated navigation
+
+Use Experience Live Demo (/cctv-demo) for the six-stage presentation. CCTV Monitoring (/monitoring) groups image reports, recorded simulation and protected camera access. Driver Mode (/driver-mode) starts with GPS alerts. Dashcam Detection is opt-in. Authority Portal includes searchable history and seven queue views. Existing deep links remain available. See the [walkthrough, screenshots and local verification](MODULE_15.md).

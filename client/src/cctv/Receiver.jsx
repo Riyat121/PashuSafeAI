@@ -136,6 +136,13 @@ export default function Receiver({demo,command}){
   },[fix,active,fresh,hazards]);
   const [speechState,testVoice]=useSpeech(items,voice&&active,language,d?.session||watch);
   const closest=items[0],canSpeak=!!(window.speechSynthesis&&window.SpeechSynthesisUtterance);
+  const alertId=demo && closest?.zone>0 ? closest.id : null;
+  useEffect(()=>{
+    if(!alertId||connection!=='Connected'||!d?.session||closest.bannerSession===d.session)return;
+    // Only a mounted driver view with a rendered warning can acknowledge it.
+    const frame=requestAnimationFrame(()=>socket.emit('cctv:banner',alertId,d.session));
+    return ()=>cancelAnimationFrame(frame);
+  },[alertId,d?.session,connection,closest?.bannerSession]);
   return <section className="cc-panel cc-driver">
     <h2><Navigation size={18}/> {demo?'Approaching driver':'Receive warnings'}</h2>
     <p>{demo?'Simulated GPS · Noida–Greater Noida Expressway':'GPS only · No camera access required'}</p>
@@ -180,6 +187,6 @@ export default function Receiver({demo,command}){
     <small role="status">{canSpeak?speechState:"Speech unavailable. Visual warnings only."}</small>
     <small>Prototype distances · approximate monitored section, not lane position or stopping guidance. Test only while stationary. No alert does not establish safety.</small>
     <details><summary>Journey details</summary><p>{fresh?('Accuracy ±'+Math.round(fix.accuracy)+' m · '+(fix.speed!=null?Math.round(fix.speed*3.6)+' km/h':'Speed unknown')+' · '+(fix.heading!=null?Math.round(fix.heading)+'°':'Heading unknown')):'No usable fix'} · {connection}</p><p>Matching runs on this device. Street tiles use an external provider.</p></details>
-    {!demo&&<a href="/driver-mode">Optional camera reporting → Driver Mode</a>}
+    {!demo&&<a href="/driver-mode?mode=dashcam">Optional camera reporting → Dashcam Detection</a>}
   </section>
 }

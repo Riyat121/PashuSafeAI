@@ -85,6 +85,16 @@ export function registerCctv(io){
       socket.join('cctv:'+code);
       ack(snapshot(rooms.get(code)));
     });
+    // Presentation acknowledgement only. It never changes incident status.
+    socket.on('cctv:banner',(id,session)=>{
+      const r=rooms.get(socket.data.cctv);
+      if(!r?.drive.start||session!==r.drive.session)return;
+      const h=r.state.hazards.find(item=>item.id===id);
+      if(!h||h.bannerSession===session||!active(h))return;
+      if(h.status==='pending'?(h.unseen||h.until<=Date.now()):h.expiresAt<=Date.now())return;
+      h.bannerSession=session;
+      broadcast(r);
+    });
     socket.on('cctv:leave',()=>{
       socket.leave('cctv:'+socket.data.cctv);
       delete socket.data.cctv;

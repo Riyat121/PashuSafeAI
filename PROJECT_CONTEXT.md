@@ -392,3 +392,9 @@ The tile recovery captures use the standalone fictional map without API or Socke
 Open /cctv-demo for isolated recorded YOLO inference and synchronized driver and authority views. /journey is the GPS-only receiver. Officers manage cameras at /authority/cctv. Live sources use existing incident review. Recordings use bounded in-memory rooms. No additional hosted service is required. Keep CCTV_PUBLIC_PROVISIONAL disabled for public deployments. Browser monitoring requires an active tab. See the [configuration, testing and demonstration guide](docs/CCTV_GUIDE.md).
 
 Local Module 14 verification passed 119 tests, the production build, three-screen and combined browser rehearsals, isolated officer verification, injected HTTP 503 recovery and GPS denial/staleness checks. See docs/CCTV_GUIDE.md for measurements, screenshots and hardware limitations.
+
+## Module 15 · Consolidated navigation
+
+Use Experience Live Demo (/cctv-demo) for the six-stage presentation. CCTV Monitoring (/monitoring) groups image reports, recorded simulation and protected camera access. Driver Mode (/driver-mode) starts with GPS alerts. Dashcam Detection is opt-in. Authority Portal includes searchable history and seven queue views. Existing deep links remain available. See the [walkthrough, screenshots and local verification](docs/MODULE_15.md).
+
+The officer list accepts an additional history filter under existing authorization. The room-only cctv:banner acknowledgement records a displayed warning by hazard and journey. It cannot create or verify an incident. The web service ships both changes. No schema, threshold, billing or private configuration changes. All 124 tests and the production build passed locally. Hardware and hosted validation remain outstanding.

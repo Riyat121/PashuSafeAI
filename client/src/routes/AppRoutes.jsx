@@ -9,8 +9,7 @@ const AuthorityDashboard = lazy(() => import('../pages/AuthorityDashboard.jsx'))
 const Simulation = lazy(() => import('../pages/Simulation.jsx'));
 const Analytics = lazy(() => import('../pages/Analytics.jsx'));
 const Dashboard = lazy(() => import('../pages/Dashboard.jsx'));
-const Detection = lazy(() => import('../pages/Detection.jsx'));
-const DriverMode = lazy(() => import('../pages/DriverMode.jsx'));
+import Workspace from './Workspace.jsx';
 const Incidents = lazy(() => import('../pages/Incidents.jsx'));
 const LiveMap = lazy(() => import('../pages/LiveMap.jsx'));
 const Livestock = lazy(() => import('../pages/Livestock.jsx'));
@@ -36,13 +35,14 @@ function AppRoutes() {
           </Route>
           <Route element={<MainLayout />}>
             <Route index element={<Dashboard />} />
-            <Route path="detection" element={<Detection />} />
+            <Route path="monitoring" element={<Workspace />} />
+            <Route path="detection" element={<Workspace />} />
             <Route path="simulation" element={<Simulation />} />
             <Route path="map" element={<LiveMap />} />
             <Route path="incidents" element={<Incidents />} />
-            <Route path="journey" element={<CCTV view="journey"/>}/>
+            <Route path="journey" element={<Workspace driver/>}/>
             <Route path="cctv-demo" element={<CCTV/>}/>
-            <Route path="driver-mode" element={<DriverMode />} />
+            <Route path="driver-mode" element={<Workspace driver/>} />
 
 
             <Route
